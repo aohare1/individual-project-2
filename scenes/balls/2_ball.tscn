@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="PhysicsMaterial" path="res://physics/ball_physics.tres" id="1_exexp"]
-[ext_resource type="PackedScene" path="res://Models/2_ball.blend" id="2_ck7t0"]
+[ext_resource type="PhysicsMaterial" path="res://physics/ball_physics.tres" id="1_y4in5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1mnw"]
 resource_name = "Material.001"
@@ -74,22 +73,38 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_thuni")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exexp"]
+resource_name = "Material.001"
+cull_mode = 2
+specular_mode = 2
+albedo_color = Color(0.062708676, 0.06518697, 0.31316352, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ck7t0"]
+resource_name = "Material.002"
+cull_mode = 2
+specular_mode = 2
+albedo_color = Color(0.7431921, 0.7431921, 0.7431921, 1)
+roughness = 0.55
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_622dw"]
 radius = 0.07
 
-[node name="2_ball" type="RigidBody3D" unique_id=1744885806 groups=["balls"]]
+[node name="2_ball" type="RigidBody3D" unique_id=565444581 groups=["balls"]]
 mass = 0.1607
-physics_material_override = ExtResource("1_exexp")
+physics_material_override = ExtResource("1_y4in5")
 continuous_cd = true
 linear_damp = 0.5
 angular_damp = 0.8
 
-[node name="BallModel" type="Node3D" parent="." unique_id=184005629 instance=ExtResource("2_ck7t0")]
+[node name="BallModel" type="Node3D" parent="." unique_id=402783696]
 transform = Transform3D(0.24561404, 0, 0, 0, 0.24561404, 0, 0, 0, 0.24561404, 0, 0, 0)
 
-[node name="Sphere" type="MeshInstance3D" parent="BallModel" unique_id=448678372]
+[node name="Sphere" type="MeshInstance3D" parent="BallModel" unique_id=1249136532]
 transform = Transform3D(0.285, 0, 0, 0, 0.285, 0, 0, 0, 0.285, 0, 0, 0)
 mesh = SubResource("ArrayMesh_fiigw")
+surface_material_override/0 = SubResource("StandardMaterial3D_exexp")
+surface_material_override/1 = SubResource("StandardMaterial3D_ck7t0")
 
-[node name="SphereCollision" type="CollisionShape3D" parent="." unique_id=1177129067]
+[node name="SphereCollision" type="CollisionShape3D" parent="." unique_id=1268952884]
 shape = SubResource("SphereShape3D_622dw")
