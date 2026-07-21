@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PhysicsMaterial" path="res://physics/ball_physics.tres" id="1_it4ph"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbouf"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_c01jm"]
+radius = 0.07
+height = 0.14
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nkrrx"]
+radius = 0.07
+
+[node name="CueBall" type="RigidBody3D" unique_id=1791531319 groups=["balls", "cue_ball"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.55)
+mass = 0.165
+physics_material_override = ExtResource("1_it4ph")
+continuous_cd = true
+linear_damp = 0.5
+angular_damp = 0.8
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=427287439]
+material_override = SubResource("StandardMaterial3D_tbouf")
+mesh = SubResource("SphereMesh_c01jm")
+
+[node name="SphereCollision" type="CollisionShape3D" parent="." unique_id=1176169474]
+shape = SubResource("SphereShape3D_nkrrx")

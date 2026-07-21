@@ -1,18 +1,165 @@
-[gd_scene load_steps=2 format=3 uid="uid://billiards_main_scene"]
+[gd_scene load_steps=20 format=3 uid="uid://billiards_main"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/table.tscn" id="2_table"]
+[ext_resource type="PackedScene" path="res://scenes/cue.tscn" id="3_cue"]
+[ext_resource type="PackedScene" path="res://scenes/cue_ball.tscn" id="4_cueball"]
+[ext_resource type="PackedScene" path="res://scenes/balls/1_ball.tscn" id="b1"]
+[ext_resource type="PackedScene" path="res://scenes/balls/2_ball.tscn" id="b2"]
+[ext_resource type="PackedScene" path="res://scenes/balls/3_ball.tscn" id="b3"]
+[ext_resource type="PackedScene" path="res://scenes/balls/4_ball.tscn" id="b4"]
+[ext_resource type="PackedScene" path="res://scenes/balls/5_ball.tscn" id="b5"]
+[ext_resource type="PackedScene" path="res://scenes/balls/6_ball.tscn" id="b6"]
+[ext_resource type="PackedScene" path="res://scenes/balls/7_ball.tscn" id="b7"]
+[ext_resource type="PackedScene" path="res://scenes/balls/8_ball.tscn" id="b8"]
+[ext_resource type="PackedScene" path="res://scenes/balls/9_ball.tscn" id="b9"]
+[ext_resource type="PackedScene" path="res://scenes/balls/10_ball.tscn" id="b10"]
+[ext_resource type="PackedScene" path="res://scenes/balls/11_ball.tscn" id="b11"]
+[ext_resource type="PackedScene" path="res://scenes/balls/12_ball.tscn" id="b12"]
+[ext_resource type="PackedScene" path="res://scenes/balls/13_ball.tscn" id="b13"]
+[ext_resource type="PackedScene" path="res://scenes/balls/14_ball.tscn" id="b14"]
+[ext_resource type="PackedScene" path="res://scenes/balls/15_ball.tscn" id="b15"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.52, 0.58, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pocket"]
+radius = 0.14
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.492, 0.413, 0, 0.643, 0.766, -0.643, -0.587, 0.492, 0, 3, 0)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+light_energy = 0.55
+omni_range = 8.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 1.55, 0.95)
+current = true
+fov = 50.0
+
 [node name="World" type="Node3D" parent="."]
+
+[node name="Table" parent="World" instance=ExtResource("2_table")]
+
+[node name="Cue" parent="World" instance=ExtResource("3_cue")]
+
+[node name="CueBall" parent="World" instance=ExtResource("4_cueball")]
+
+[node name="1_ball" parent="World" instance=ExtResource("b1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.21999999880791, -0.34999999403954)
+
+[node name="2_ball" parent="World" instance=ExtResource("b2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07175000011921, 0.21999999880791, -0.47427099943161)
+
+[node name="3_ball" parent="World" instance=ExtResource("b3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07175000011921, 0.21999999880791, -0.47427099943161)
+
+[node name="4_ball" parent="World" instance=ExtResource("b4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14350000023842, 0.21999999880791, -0.59854197502136)
+
+[node name="5_ball" parent="World" instance=ExtResource("b5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.21999999880791, -0.59854197502136)
+
+[node name="6_ball" parent="World" instance=ExtResource("b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14350000023842, 0.21999999880791, -0.59854197502136)
+
+[node name="7_ball" parent="World" instance=ExtResource("b7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21525000035763, 0.21999999880791, -0.72281301021576)
+
+[node name="8_ball" parent="World" instance=ExtResource("b8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07175000011921, 0.21999999880791, -0.72281301021576)
+
+[node name="9_ball" parent="World" instance=ExtResource("b9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07175000011921, 0.21999999880791, -0.72281301021576)
+
+[node name="10_ball" parent="World" instance=ExtResource("b10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21525000035763, 0.21999999880791, -0.72281301021576)
+
+[node name="11_ball" parent="World" instance=ExtResource("b11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28700000047684, 0.21999999880791, -0.84708398580551)
+
+[node name="12_ball" parent="World" instance=ExtResource("b12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14350000023842, 0.21999999880791, -0.84708398580551)
+
+[node name="13_ball" parent="World" instance=ExtResource("b13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.21999999880791, -0.84708398580551)
+
+[node name="14_ball" parent="World" instance=ExtResource("b14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14350000023842, 0.21999999880791, -0.84708398580551)
+
+[node name="15_ball" parent="World" instance=ExtResource("b15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28700000047684, 0.21999999880791, -0.84708398580551)
+
+[node name="Pockets" type="Node3D" parent="World"]
+
+[node name="Pocket_0" type="Area3D" parent="World/Pockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55000001192093, 0.18000000715256, -1.20000004768372)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Pockets/Pocket_0"]
+shape = SubResource("SphereShape3D_pocket")
+
+[node name="Pocket_1" type="Area3D" parent="World/Pockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55000001192093, 0.18000000715256, -1.20000004768372)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Pockets/Pocket_1"]
+shape = SubResource("SphereShape3D_pocket")
+
+[node name="Pocket_2" type="Area3D" parent="World/Pockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55000001192093, 0.18000000715256, 1.20000004768372)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Pockets/Pocket_2"]
+shape = SubResource("SphereShape3D_pocket")
+
+[node name="Pocket_3" type="Area3D" parent="World/Pockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55000001192093, 0.18000000715256, 1.20000004768372)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Pockets/Pocket_3"]
+shape = SubResource("SphereShape3D_pocket")
+
+[node name="Pocket_4" type="Area3D" parent="World/Pockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55000001192093, 0.18000000715256, 0.0)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Pockets/Pocket_4"]
+shape = SubResource("SphereShape3D_pocket")
+
+[node name="Pocket_5" type="Area3D" parent="World/Pockets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55000001192093, 0.18000000715256, 0.0)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Pockets/Pocket_5"]
+shape = SubResource("SphereShape3D_pocket")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="ChargeLabel" type="Label" parent="UI"]
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 720.0
+offset_right = 800.0
 offset_bottom = 56.0
 theme_override_font_sizes/font_size = 20
 text = "WASD move | Arrows aim | Hold Space to charge shot"
